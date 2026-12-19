@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minghao Feng — Interactive homepage</title>
+<meta name="description" content="Minghao Feng at Zhejiang University. Physics-informed AI, basketball and three interactive particle studies.">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:title" content="Minghao Feng • fightingff">
+<meta property="og:image" content="https://fightingff.github.io/assets/profile.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightingff.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<noscript><style>button,footer,.hint,#field{display:none!important}#ball{display:inline!important;pointer-events:none;border:0}</style></noscript>
+<script defer src="field.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="forward" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+<symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.3"/></symbol>
+<symbol id="icon-play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8Z" fill="currentColor" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="wrap">
+<a class="brand" href="#top" aria-label="Minghao Feng, fightingff">
+<svg viewBox="0 0 61 32" fill="currentColor" aria-hidden="true"><path d="M0 30 8 2h7.2l4.1 15L31 2h7l-8 28h-7.1l4.3-15.3-9.6 12H15l-3.1-12L7.5 30zM34 30l8-28h19l-1.8 6.4h-12l-1.4 5H56l-1.8 6.3H44L41 30z"/></svg>
+<span>fightingff</span></a>
+<nav aria-label="Main">
+<button id="lang" type="button" aria-label="切换到中文">中文</button>
+<a class="pill" href="https://github.com/fightingff">GitHub <svg class="ic"><use href="#up-right"/></svg></a>
+</nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="intro">
+<div class="kicker"><span class="dash"></span><span data-zh="浙江大学  /  CAD">CAD &nbsp;/&nbsp; Zhejiang University</span></div>
+<h1 id="title">Minghao<br>Feng<span class="period">.</span></h1>
+<p><span data-zh="我在探索物理信息人工智能。">I’m interested in physics-informed AI.</span><br><span data-zh="离开电脑，我喜欢去打">Off screen, I play </span><button id="ball" data-zh="篮球">basketball</button><span data-zh="。">.</span></p>
+<button class="cta" id="explore" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg><span data-zh="进入粒子空间">Explore in 3D</span></button>
+</div>
+<figure class="stage" data-mode="0" aria-label="Interactive particle studies">
+<div class="art">
+<img id="poster" src="assets/vortex.jpg" alt="" fetchpriority="high">
+<canvas id="field" tabindex="0" aria-label="Drag to rotate. Use left and right arrows to switch scenes, space to pause."></canvas>
+</div>
+<figcaption class="hint"><svg class="ic" viewBox="0 0 30 22"><path d="m5 7-4 4 4 4m20-8 4 4-4 4"/><ellipse cx="15" cy="11" rx="6" ry="9"/><path d="M15 6v4"/></svg><span data-zh="拖动旋转">Drag to rotate</span></figcaption>
+</figure>
+<div class="tuner" hidden>
+<label><span data-zh="速度">Speed</span><input type="range" min="0.1" max="2.5" step=".1" value="1" id="speed"><output for="speed">1.0×</output></label>
+<label><span data-zh="扩散">Scatter</span><input type="range" min="0" max="100" value="0" id="scatter"><output for="scatter">0%</output></label>
+<button id="reset" data-zh="复位">Reset</button>
+</div>
+<button id="exit" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg><span data-zh="退出">Exit</span></button>
+</section>
+</main>
+<footer class="wrap">
+<div class="caption"><span id="counter">01 <em>/</em> 03</span><span id="scene" aria-live="polite">Vortex ring</span></div>
+<div class="tracks" role="group" aria-label="Scenes">
+<button aria-pressed="true"><svg viewBox="0 0 50 34"><g transform="rotate(-22 25 17)"><ellipse cx="25" cy="17" rx="20" ry="10"/><ellipse cx="25" cy="17" rx="17" ry="8"/><ellipse cx="25" cy="17" rx="14" ry="6"/></g></svg></button>
+<button aria-pressed="false"><svg viewBox="0 0 50 34"><path d="M25 17C4 47-5-8 15 6C25 11 25 27 37 29C56 32 41-15 25 17C10 41 5 0 17 11C25 19 29 28 36 25C46 21 36 3 29 13Z"/></svg></button>
+<button aria-pressed="false"><svg viewBox="0 0 50 34"><g transform="rotate(-25 25 17)"><circle cx="25" cy="17" r="13"/><path d="M12 17h26M25 4v26M17 7q8 10 0 20M33 7q-8 10 0 20"/></g></svg></button>
+</div>
+<div class="controls">
+<button id="prev" aria-label="Previous scene"><svg class="ic"><use href="#forward"/></svg></button>
+<button id="pause" aria-label="Pause animation"><svg class="ic"><use href="#icon-pause"/></svg></button>
+<button id="next" aria-label="Next scene"><svg class="ic"><use href="#forward"/></svg></button>
+</div>
+</footer>
+</body>
+</html>
