@@ -1,8 +1,8 @@
 # Minghao Feng
 
-My [interactive homepage](https://fightingff.github.io/) in [English](https://fightingff.github.io/?lang=en) and [中文](https://fightingff.github.io/?lang=zh).
+My [personal homepage](https://fightingff.github.io/) in [English](https://fightingff.github.io/?lang=en) and [中文](https://fightingff.github.io/?lang=zh).
 
-The WebGL canvas draws 100,000 points. The same points move between a vortex ring, a Lorenz attractor integrated with RK4, and a basketball with curved seams. Drag to rotate, click to scatter, or use **Explore in 3D** to adjust speed and dispersion.
+The WebGL canvas draws 100,000 points. The same points move between a vortex ring, a Lorenz attractor integrated with RK4, and a basketball with curved seams. Drag to rotate, click to scatter, or use the expand button to adjust speed and dispersion.
 
 | Key | Action |
 | --- | --- |

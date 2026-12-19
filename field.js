@@ -7,7 +7,7 @@ function createField(canvas, reduced) {
 precision highp float;
 attribute vec4 seed;
 attribute vec3 orbit;
-uniform float time, pitch, yaw, resolution, scatter, burst, progress;
+uniform float time, pitch, yaw, resolution, scatter, burst, progress, expanded;
 uniform int source, target;
 uniform vec2 aspect;
 varying vec3 light;
@@ -116,8 +116,8 @@ void hoop(vec4 seed, float t, out vec3 pos, out vec3 color, out float size) {
 }
 
 void sampleShape(int mode,out vec3 p,out vec3 c,out float sz){
-    if(mode==0) vortex(seed,time,p,c,sz);
-    else if(mode==1) butterfly(seed,time,p,c,sz);
+    if(mode==0) butterfly(seed,time,p,c,sz);
+    else if(mode==1) vortex(seed,time,p,c,sz);
     else hoop(seed,time,p,c,sz);
 }
 void main(){
@@ -136,12 +136,12 @@ void main(){
     }
     vec3 noise=vec3(cos(seed.y*TAU),sin(seed.y*TAU),2.*seed.z-1.);
     p+=noise*(seed.w-.35)*(scatter*1.4+.85*morph+burst*.9);
-    if(seed.z>.969){
+    if(seed.z>.969 && expanded>.5){
         float a=TAU*seed.x+.046*time;
         p=vec3(cos(a)*2.,sin(a)*1.7,seed.w-.5)*sqrt(seed.y);
         p.xy=spin(p.xy,.43);
         float point=pow(seed.w,9.);
-        c=mix(vec3(1.,.45,.14),vec3(.36,.77,1.),float(target==1))*(.102+.67*point);
+        c=mix(vec3(1.,.45,.14),vec3(.36,.77,1.),float(target==0))*(.102+.67*point);
         sz=1.4+1.65*point;
     }
     float f=5./max(1.5,5.-p.z);
@@ -171,7 +171,7 @@ void main(){
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
   const uniform={};
-  for(let name of 'pitch yaw time scatter burst resolution progress source target aspect'.split(' ')){
+  for(let name of 'pitch yaw time scatter burst resolution progress source target aspect expanded'.split(' ')){
     uniform[name]=gl.getUniformLocation(program,name);
   }
   // Integrate Lorenz's system with a fixed-step, fourth-order Runge–Kutta method.
@@ -220,7 +220,7 @@ void main(){
     const dt=last?Math.min(.055,(now-last)/1000):0;
     last=now;
     if(!paused){
-      clock+=dt*speed;
+      clock+=dt*speed*(zoom>1?1:.32);
       burst=Math.max(0,burst-1.3*dt);
       progress=Math.min(1,progress+dt*.81);
       if(!pointer) {
@@ -243,9 +243,10 @@ void main(){
   function resize(){
     const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
     const dpr=Math.min(devicePixelRatio,2,Math.sqrt(3200000/(w*h)));
-    const sz=Math.min(w,h);
+    const sz=Math.min(w,h)*(zoom>1?1:1.085);
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
     gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform1f(uniform.expanded,zoom>1?1:0);
     gl.uniform2f(uniform.aspect,.638*sz*zoom/w,.638*sz*zoom/h);
     gl.uniform1f(uniform.resolution,dpr*Math.pow(sz/715,.78));
     schedule();
